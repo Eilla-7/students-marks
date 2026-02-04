@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    {{if .Error}}
+    <p style="color: red; font-weight: bold;">
+        {{.Error}}
+    </p>
+    {{end}}
+    <h2>Add Student Marks: </h2>
+    <form action="/marks/" method="POST">
+        ID: <input type="text" name="id" required pattern="[0-9]+" inputmode="numeric"
+        placeholder="e.g: 123456789">
+        Name: <input type="text" name="name" required placeholder="e.g: Jhon Due">
+        Mark: <input type="text" name="mark" required pattern="^(100|[0-9]{1,2})$" inputmode="numeric"
+        placeholder="e.g: 95">
+        <button type="submit">Submit</button>
+    </form>
+
+    {{if .Students}}
+    <h2>Student List</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Mark</th>
+        </tr>
+        {{range .Students}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Mark}}</td>
+        </tr>
+        {{end}}
+    </table>
+    {{end}}
+</body>
+</html>
