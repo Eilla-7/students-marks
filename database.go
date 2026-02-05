@@ -45,16 +45,47 @@ func InitDB() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	createTables()
 
-	_, err = db.Exec(`
+}
+
+func createTables() {
+	_, err := db.Exec(`
     CREATE TABLE IF NOT EXISTS marks (
         id VARCHAR(50) NOT NULL PRIMARY KEY,
         name VARCHAR(100) NOT NULL,
         mark INT NOT NULL
-    )
-`)
+    	)
+	`)
 	if err != nil {
 		log.Fatal(err)
 	}
+}
 
+func InsertStudent(s Student) error {
+	_, err := db.Exec(
+		"INSERT INTO marks (id, name, mark) VALUES (?, ?, ?)",
+		s.ID, s.Name, s.Mark,
+	)
+	return err
+}
+
+func GetStudents() ([]Student, error) {
+	rows, err := db.Query("SELECT id, name, mark FROM marks")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var students []Student
+
+	for rows.Next() {
+		var s Student
+		if err := rows.Scan(&s.ID, &s.Name, &s.Mark); err != nil {
+			return nil, err
+		}
+		students = append(students, s)
+	}
+
+	return students, nil
 }
